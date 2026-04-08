@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GREEN-API Demo</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="page">
+      <section class="workspace">
+        <div class="left-column">
+          <div class="group">
+            <label class="field">
+              <span class="sr-only">ID Instance</span>
+              <input id="idInstance" name="idInstance" placeholder="idInstance" />
+            </label>
+
+            <label class="field">
+              <span class="sr-only">API Token Instance</span>
+              <input
+                id="apiTokenInstance"
+                name="apiTokenInstance"
+                placeholder="apiTokenInstance"
+              />
+            </label>
+
+            <button data-action="settings">getSettings</button>
+            <button data-action="state">getStateInstance</button>
+          </div>
+
+          <div class="group">
+            <label class="field">
+              <span class="sr-only">Chat ID for message</span>
+              <input id="messageChatId" placeholder="79001234567" />
+            </label>
+
+            <label class="field">
+              <span class="sr-only">Message text</span>
+              <textarea id="messageText" rows="4" placeholder="Hello there!"></textarea>
+            </label>
+
+            <button data-action="send-message">sendMessage</button>
+          </div>
+
+          <div class="group">
+            <label class="field">
+              <span class="sr-only">Chat ID for file</span>
+              <input id="fileChatId" placeholder="79001234567" />
+            </label>
+
+            <label class="field">
+              <span class="sr-only">File URL</span>
+              <input id="fileUrl" placeholder="https://my.site.com/img/horse.png" />
+            </label>
+
+            <label class="field subtle">
+              <span class="sr-only">File name</span>
+              <input id="fileName" placeholder="horse.png" />
+            </label>
+
+            <button data-action="send-file">sendFileByUrl</button>
+          </div>
+        </div>
+
+        <div class="right-column">
+          <div class="response-head">
+            <h1>Ответ:</h1>
+            <p id="statusLine">Ждет запрос.</p>
+          </div>
+          <pre id="response" class="response" aria-live="polite">{}</pre>
+        </div>
+      </section>
+    </main>
+
+    <script src="/app.js" defer></script>
+  </body>
+</html>

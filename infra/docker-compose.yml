@@ -1,0 +1,12 @@
+services:
+  green-api-demo:
+    build:
+      context: ..
+      dockerfile: infra/Dockerfile
+    ports:
+      - "8080:8080"
+    environment:
+      PORT: "8080"
+      REQUEST_TIMEOUT: "15s"
+      FRONTEND_DIR: "/app/apps/frontend"
+      GREEN_API_BASE_URL: "https://api.green-api.com"
